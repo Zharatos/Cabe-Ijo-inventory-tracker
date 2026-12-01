@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -23,40 +22,17 @@
     };
   </script>
   <style>
-    body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      background-color: #F8FAFC;
-      color: #0F172A;
-    }
-
-    .tabular-nums {
-      font-variant-numeric: tabular-nums;
-    }
-
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
-    }
-
-    ::-webkit-scrollbar-track {
-      background: #F1F5F9;
-    }
-
-    ::-webkit-scrollbar-thumb {
-      background: #CBD5E1;
-      border-radius: 9999px;
-    }
-
-    ::-webkit-scrollbar-thumb:hover {
-      background: #94A3B8;
-    }
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; background-color: #F8FAFC; color: #0F172A; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #F1F5F9; }
+    ::-webkit-scrollbar-thumb { background: #CBD5E1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #94A3B8; }
   </style>
 </head>
-
 <body class="bg-[#F8FAFC] text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900">
   <div id="app" class="min-h-screen"></div>
-  <div id="toast-container"
-    class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
   <div id="modal-container" class="fixed inset-0 z-40 hidden"></div>
 
   <script>
@@ -173,8 +149,8 @@
       const colors = type === 'error'
         ? 'bg-red-600 text-white border-red-700'
         : type === 'warning'
-          ? 'bg-amber-600 text-white border-amber-700'
-          : 'bg-slate-900 text-white border-slate-800';
+        ? 'bg-amber-600 text-white border-amber-700'
+        : 'bg-slate-900 text-white border-slate-800';
       el.className = `pointer-events-auto flex items-center justify-between gap-3 px-4 py-3 rounded-xl shadow-lg border text-sm font-medium transition-all duration-200 ${colors}`;
       el.innerHTML = `<span>${escapeHTML(message)}</span><button onclick="this.parentElement.remove()" class="text-white/80 hover:text-white font-bold">&times;</button>`;
       container.appendChild(el);
@@ -439,9 +415,9 @@
             </div>
             <div class="h-52 flex items-end justify-between gap-3 pt-6 px-2 border-b border-slate-100">
               ${chartBuckets.map(b => {
-        const inH = Math.round((b.inVol / maxBar) * 140);
-        const outH = Math.round((b.outVol / maxBar) * 140);
-        return `
+                const inH = Math.round((b.inVol / maxBar) * 140);
+                const outH = Math.round((b.outVol / maxBar) * 140);
+                return `
                 <div class="flex-1 flex flex-col items-center gap-2">
                   <div class="w-full flex items-end justify-center gap-1.5 h-36">
                     <div title="Masuk: ${formatNumber(b.inVol)}" style="height: ${Math.max(4, inH)}px" class="w-3 sm:w-4 bg-emerald-500 rounded-t-md transition-all"></div>
@@ -449,7 +425,7 @@
                   </div>
                   <span class="text-[11px] text-slate-500 font-medium">${b.label}</span>
                 </div>`;
-      }).join('')}
+              }).join('')}
             </div>
           </div>
 
@@ -463,11 +439,11 @@
             </div>
             <div class="space-y-3 overflow-y-auto max-h-56 flex-1">
               ${lowStockItems.length === 0
-          ? `<div class="h-full flex flex-col items-center justify-center text-center py-8 text-xs text-slate-400">
+                ? `<div class="h-full flex flex-col items-center justify-center text-center py-8 text-xs text-slate-400">
                     <p class="font-medium text-slate-500">Semua stok aman</p>
                     <p class="mt-1">Belum ada barang yang menyentuh batas minimum.</p>
                   </div>`
-          : lowStockItems.map(item => `
+                : lowStockItems.map(item => `
                   <div class="flex items-center justify-between p-3 rounded-xl bg-amber-50/60 border border-amber-200/70">
                     <div>
                       <p class="text-sm font-semibold text-slate-800">${escapeHTML(item.name)}</p>
@@ -504,8 +480,8 @@
               </thead>
               <tbody class="divide-y divide-slate-100 text-sm">
                 ${recentTx.length === 0
-          ? `<tr><td colspan="6" class="py-10 text-center text-xs text-slate-400">Belum ada transaksi tercatat. Mulai dengan menambahkan barang di menu <strong>Data Barang</strong>.</td></tr>`
-          : recentTx.map(t => `
+                  ? `<tr><td colspan="6" class="py-10 text-center text-xs text-slate-400">Belum ada transaksi tercatat. Mulai dengan menambahkan barang di menu <strong>Data Barang</strong>.</td></tr>`
+                  : recentTx.map(t => `
                     <tr class="hover:bg-slate-50/70">
                       <td class="py-3 px-4 text-xs text-slate-600 tabular-nums">${formatDateTimeID(t.date)}</td>
                       <td class="py-3 px-4 text-xs font-mono font-semibold text-brand-600">${escapeHTML(t.txNo)}</td>
@@ -724,10 +700,10 @@
               </thead>
               <tbody class="divide-y divide-slate-100 text-sm">
                 ${list.length === 0
-          ? `<tr><td colspan="8" class="py-12 text-center text-xs text-slate-400">Belum ada data barang sesuai filter. Klik <strong>+ Tambah Barang</strong> untuk menambahkan produk pertama.</td></tr>`
-          : list.map(p => {
-            const isLow = p.active && Number(p.currentStock) <= Number(p.minStock);
-            return `
+                  ? `<tr><td colspan="8" class="py-12 text-center text-xs text-slate-400">Belum ada data barang sesuai filter. Klik <strong>+ Tambah Barang</strong> untuk menambahkan produk pertama.</td></tr>`
+                  : list.map(p => {
+                    const isLow = p.active && Number(p.currentStock) <= Number(p.minStock);
+                    return `
                     <tr class="hover:bg-slate-50/70">
                       <td class="py-3 px-4 font-mono text-xs font-semibold text-slate-700">${escapeHTML(p.sku)}</td>
                       <td class="py-3 px-4">
@@ -742,15 +718,15 @@
                       <td class="py-3 px-4 text-right text-xs text-slate-600 tabular-nums">${formatRupiah(p.buyPrice)}</td>
                       <td class="py-3 px-4">
                         ${p.active
-                ? `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">Aktif</span>`
-                : `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Arsip</span>`}
+                          ? `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">Aktif</span>`
+                          : `<span class="px-2 py-0.5 rounded-full text-xs font-medium bg-slate-100 text-slate-600">Arsip</span>`}
                       </td>
                       ${user.role === 'Admin' ? `
                       <td class="py-3 px-4 text-right">
                         <button onclick="openProductModal('${p.id}')" class="text-xs font-semibold text-brand-600 hover:underline">Edit</button>
                       </td>` : ''}
                     </tr>`;
-          }).join('')}
+                  }).join('')}
               </tbody>
             </table>
           </div>
@@ -866,8 +842,8 @@
               </thead>
               <tbody class="divide-y divide-slate-100 text-sm">
                 ${historyIn.length === 0
-          ? `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">Belum ada transaksi stok masuk.</td></tr>`
-          : historyIn.map(t => `
+                  ? `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">Belum ada transaksi stok masuk.</td></tr>`
+                  : historyIn.map(t => `
                     <tr>
                       <td class="py-3 px-4 text-xs text-slate-600">${formatDateTimeID(t.date)}</td>
                       <td class="py-3 px-4 font-mono text-xs font-semibold text-brand-600">${escapeHTML(t.txNo)}</td>
@@ -987,8 +963,8 @@
               </thead>
               <tbody class="divide-y divide-slate-100 text-sm">
                 ${historyOut.length === 0
-          ? `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">Belum ada transaksi stok keluar.</td></tr>`
-          : historyOut.map(t => `
+                  ? `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">Belum ada transaksi stok keluar.</td></tr>`
+                  : historyOut.map(t => `
                     <tr>
                       <td class="py-3 px-4 text-xs text-slate-600">${formatDateTimeID(t.date)}</td>
                       <td class="py-3 px-4 font-mono text-xs font-semibold text-brand-600">${escapeHTML(t.txNo)}</td>
@@ -1255,8 +1231,8 @@
               </thead>
               <tbody class="divide-y divide-slate-100 text-sm">
                 ${db.quarantine.length === 0
-          ? `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">Tidak ada barang retur dalam karantina.</td></tr>`
-          : db.quarantine.map(q => `
+                  ? `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">Tidak ada barang retur dalam karantina.</td></tr>`
+                  : db.quarantine.map(q => `
                     <tr>
                       <td class="py-3 px-4 text-xs text-slate-600">${formatDateTimeID(q.date)}</td>
                       <td class="py-3 px-4 font-mono text-xs font-semibold text-amber-700">${escapeHTML(q.txNo)}</td>
@@ -1349,7 +1325,7 @@
           <select onchange="state.filters.historyType = this.value; render();" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
             <option value="ALL">Semua Jenis Aktivitas</option>
             ${['Opening Balance', 'Stock In', 'Stock Out', 'Adjustment In', 'Adjustment Out', 'Customer Return', 'Reversal'].map(tp =>
-        `<option value="${tp}" ${state.filters.historyType === tp ? 'selected' : ''}>${tp}</option>`).join('')}
+              `<option value="${tp}" ${state.filters.historyType === tp ? 'selected' : ''}>${tp}</option>`).join('')}
           </select>
         </div>
 
@@ -1371,8 +1347,8 @@
               </thead>
               <tbody class="divide-y divide-slate-100 text-sm">
                 ${list.length === 0
-          ? `<tr><td colspan="9" class="py-10 text-center text-xs text-slate-400">Belum ada catatan pergerakan stok.</td></tr>`
-          : list.map(t => `
+                  ? `<tr><td colspan="9" class="py-10 text-center text-xs text-slate-400">Belum ada catatan pergerakan stok.</td></tr>`
+                  : list.map(t => `
                     <tr class="hover:bg-slate-50/70 ${t.reversed ? 'opacity-60' : ''}">
                       <td class="py-3 px-4 text-xs text-slate-600 tabular-nums">${formatDateTimeID(t.date)}</td>
                       <td class="py-3 px-4 font-mono text-xs font-semibold text-brand-600">${escapeHTML(t.txNo)}</td>
@@ -1390,8 +1366,8 @@
                       ${user.role === 'Admin' ? `
                       <td class="py-3 px-4 text-right">
                         ${!t.reversed && t.type !== 'Reversal'
-                ? `<button onclick="reverseTransaction('${t.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Reversal</button>`
-                : `<span class="text-[11px] text-slate-400">${t.reversed ? 'Dibatalkan' : '-'}</span>`}
+                          ? `<button onclick="reverseTransaction('${t.id}')" class="text-xs font-semibold text-rose-600 hover:underline">Reversal</button>`
+                          : `<span class="text-[11px] text-slate-400">${t.reversed ? 'Dibatalkan' : '-'}</span>`}
                       </td>` : ''}
                     </tr>`).join('')}
               </tbody>
@@ -1443,10 +1419,10 @@
               </thead>
               <tbody class="divide-y divide-slate-100 text-sm">
                 ${db.products.length === 0
-          ? `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">Belum ada data barang untuk dilaporkan.</td></tr>`
-          : db.products.map(p => {
-            const low = Number(p.currentStock) <= Number(p.minStock);
-            return `
+                  ? `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">Belum ada data barang untuk dilaporkan.</td></tr>`
+                  : db.products.map(p => {
+                    const low = Number(p.currentStock) <= Number(p.minStock);
+                    return `
                     <tr>
                       <td class="py-3 px-4 font-mono text-xs">${escapeHTML(p.sku)}</td>
                       <td class="py-3 px-4 font-medium">${escapeHTML(p.name)}</td>
@@ -1454,10 +1430,10 @@
                       <td class="py-3 px-4 text-right font-bold tabular-nums">${formatNumber(p.currentStock)} ${escapeHTML(p.unit)}</td>
                       <td class="py-3 px-4 text-right text-xs text-slate-500 tabular-nums">${formatNumber(p.minStock)} ${escapeHTML(p.unit)}</td>
                       <td class="py-3 px-4">${low
-                ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700">Stok Minimum</span>`
-                : `<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">Aman</span>`}</td>
+                        ? `<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-amber-700">Stok Minimum</span>`
+                        : `<span class="px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700">Aman</span>`}</td>
                     </tr>`;
-          }).join('')}
+                  }).join('')}
               </tbody>
             </table>
           </div>
@@ -1471,8 +1447,8 @@
             </div>
             <select onchange="state.filters.reportCardProduct = this.value; render();" class="px-3.5 py-2 rounded-xl border border-slate-300 text-sm">
               ${db.products.length === 0
-          ? `<option value="">Belum ada barang</option>`
-          : db.products.map(p => `<option value="${p.id}" ${p.id === selectedProdId ? 'selected' : ''}>${escapeHTML(p.sku)} - ${escapeHTML(p.name)}</option>`).join('')}
+                ? `<option value="">Belum ada barang</option>`
+                : db.products.map(p => `<option value="${p.id}" ${p.id === selectedProdId ? 'selected' : ''}>${escapeHTML(p.sku)} - ${escapeHTML(p.name)}</option>`).join('')}
             </select>
           </div>
           <div class="overflow-x-auto">
@@ -1489,8 +1465,8 @@
               </thead>
               <tbody class="divide-y divide-slate-100 text-sm">
                 ${cardTx.length === 0
-          ? `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">Belum ada mutasi stok untuk barang ini.</td></tr>`
-          : cardTx.map(t => `
+                  ? `<tr><td colspan="6" class="py-8 text-center text-xs text-slate-400">Belum ada mutasi stok untuk barang ini.</td></tr>`
+                  : cardTx.map(t => `
                     <tr>
                       <td class="py-3 px-4 text-xs text-slate-600">${formatDateTimeID(t.date)}</td>
                       <td class="py-3 px-4 font-mono text-xs font-semibold text-brand-600">${escapeHTML(t.txNo)}</td>
@@ -1642,6 +1618,47 @@
       showToast(`Kata sandi untuk ${target.name} berhasil diperbarui.`);
     }
 
+    function exportFullBackupJSON() {
+      const db = loadDB();
+      const payload = {
+        app: 'BusinessInventoryTracker',
+        exportedAt: new Date().toISOString(),
+        data: db
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `backup-inventory-${todayInputDate()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('File backup JSON berhasil diunduh.');
+    }
+
+    function importFullBackupJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const importedDB = parsed.data ? parsed.data : parsed;
+
+          if (!importedDB || !Array.isArray(importedDB.users) || !Array.isArray(importedDB.products)) {
+            throw new Error('Format file backup tidak valid.');
+          }
+
+          saveDB(importedDB);
+          showToast('Data backup berhasil dipulihkan! Halaman dimuat ulang...');
+          setTimeout(() => location.reload(), 1000);
+        } catch (err) {
+          showToast('Gagal memuat backup: ' + err.message, 'error');
+        }
+      };
+      reader.readAsText(file);
+    }
+
     function openResetDataModal() {
       openModal('Konfirmasi Reset Data Inventory', `
         <div class="space-y-4">
@@ -1778,6 +1795,22 @@
           </div>
         </div>
 
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Backup & Sinkronisasi Manual (.JSON)</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Ekspor seluruh akun, barang, dan transaksi dari perangkat ini untuk dipulihkan ke HP/PC lain.</p>
+          </div>
+          <div class="flex flex-wrap gap-2 shrink-0">
+            <button type="button" onclick="exportFullBackupJSON()" class="px-4 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold">
+              Export Backup (.json)
+            </button>
+            <label class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-slate-700 text-xs font-semibold cursor-pointer">
+              Import Backup
+              <input type="file" accept=".json" onchange="importFullBackupJSON(event)" class="hidden" />
+            </label>
+          </div>
+        </div>
+
         <div class="bg-white p-6 rounded-2xl border border-rose-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
           <div>
             <h2 class="text-base font-bold text-rose-700">Zona Reset Data</h2>
@@ -1829,10 +1862,11 @@
             <nav class="${state.mobileMenuOpen ? 'block' : 'hidden'} lg:block p-3 space-y-1">
               ${navItems.map(item => `
                 <button onclick="navigate('${item.id}')"
-                  class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${state.currentPage === item.id
-          ? 'bg-navy-800 text-white shadow-2xs'
-          : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
-        }">
+                  class="w-full text-left px-3.5 py-2.5 rounded-xl text-xs font-semibold transition ${
+                    state.currentPage === item.id
+                      ? 'bg-navy-800 text-white shadow-2xs'
+                      : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                  }">
                   ${item.label}
                 </button>`).join('')}
             </nav>
@@ -1865,5 +1899,4 @@
     render();
   </script>
 </body>
-
 </html>
